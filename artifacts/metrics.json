@@ -1,0 +1,1893 @@
+{
+  "profile": "pilot",
+  "seed": 20261119,
+  "device": "cpu",
+  "environment": {
+    "python": "3.14.7",
+    "torch": "2.16.0+cpu",
+    "cuda_available": false,
+    "platform": "win32"
+  },
+  "config": {
+    "seed": 20261119,
+    "split_ratios": [
+      0.8,
+      0.1,
+      0.1
+    ],
+    "source_record_limit": 500,
+    "max_pretrain_stories": 500,
+    "max_sft_stories": 500,
+    "bpe_train_stories": 100,
+    "bpe_train_bytes": 5000000,
+    "sgns_train_stories": 100,
+    "sgns_positive_pairs": 20480,
+    "vocab_size": 512,
+    "context_length": 640,
+    "d_model": 48,
+    "n_layers": 2,
+    "n_heads": 4,
+    "d_ff": 192,
+    "batch_size": 8,
+    "pretrain_steps": 100,
+    "sft_steps": 100,
+    "pretrain_target_tokens": null,
+    "sft_target_tokens": null,
+    "pretrain_lr": 0.003,
+    "sft_lr": 0.001
+  },
+  "data": {
+    "sources": {
+      "tinystories": {
+        "repo": "roneneldan/TinyStories",
+        "files": [
+          "TinyStories-train.txt"
+        ]
+      },
+      "instruct": {
+        "repo": "roneneldan/TinyStoriesInstruct",
+        "files": [
+          "TinyStories-Instruct-train.txt"
+        ]
+      }
+    },
+    "audit": {
+      "profile": "pilot",
+      "seed": 20261119,
+      "split_ratios": [
+        0.8,
+        0.1,
+        0.1
+      ],
+      "sources": {
+        "tinystories": {
+          "repo": "roneneldan/TinyStories",
+          "files": [
+            "TinyStories-train.txt"
+          ]
+        },
+        "instruct": {
+          "repo": "roneneldan/TinyStoriesInstruct",
+          "files": [
+            "TinyStories-Instruct-train.txt"
+          ]
+        }
+      },
+      "source_stats": {
+        "tinystories": {
+          "raw_read": 500,
+          "parsed_ok": 500,
+          "rejected": 0,
+          "rejected_reasons": {},
+          "duplicates_removed": 0,
+          "kept": 500
+        },
+        "instruct": {
+          "raw_read": 500,
+          "parsed_ok": 392,
+          "rejected": 108,
+          "rejected_reasons": {
+            "missing_words": 108
+          },
+          "duplicates_removed": 0,
+          "kept": 392
+        }
+      },
+      "unique_stories_total": 892,
+      "unique_story_splits": {
+        "train": 713,
+        "validation": 89,
+        "test": 90
+      },
+      "rows_by_source_and_split": {
+        "tinystories": {
+          "train": 402,
+          "validation": 46,
+          "test": 52
+        },
+        "instruct": {
+          "train": 311,
+          "validation": 43,
+          "test": 38
+        }
+      },
+      "rows_before_sft_filters": {
+        "train": 311,
+        "validation": 43,
+        "test": 38
+      },
+      "first_valid_examples": {
+        "tinystories": {
+          "story_id": "tinystories:000001",
+          "source": "tinystories",
+          "raw": "One day, a little girl named Lily found a needle in her room. She knew it was difficult to play with it because it was sharp. Lily wanted to share the needle with her mom, so she could sew a button on her shirt.\nLily went to her mom and said, \"Mom, I found this needle. Can you share it with me and sew my shirt?\" Her mom smiled and said, \"Yes, Lily, we can share the needle and fix your shirt.\"\nTogether, they shared the needle and sewed the button on Lily's shirt. It was not difficult for them because they were sharing and helping each other. After they finished, Lily thanked her mom for sharing the needle and fixing her shirt. They both felt happy because they had shared and worked together.",
+          "parsed": {
+            "story": "One day, a little girl named Lily found a needle in her room. She knew it was difficult to play with it because it was sharp. Lily wanted to share the needle with her mom, so she could sew a button on her shirt.\nLily went to her mom and said, \"Mom, I found this needle. Can you share it with me and sew my shirt?\" Her mom smiled and said, \"Yes, Lily, we can share the needle and fix your shirt.\"\nTogether, they shared the needle and sewed the button on Lily's shirt. It was not difficult for them because they were sharing and helping each other. After they finished, Lily thanked her mom for sharing the needle and fixing her shirt. They both felt happy because they had shared and worked together.",
+            "words": [],
+            "dialogue": false,
+            "features": []
+          }
+        },
+        "instruct": {
+          "story_id": "instruct:000001",
+          "source": "instruct",
+          "raw": "Features: Dialogue\nWords: quit, oak, gloomy\nSummary: Sara and Ben were playing in the park, but Sara wanted to go home because it was cold and dark. Ben convinced her to stay and play, but eventually agreed to go home and have hot cocoa.\nStory: \n\nSara and Ben were playing in the park. They liked to climb the big oak tree and pretend they were birds. They made nests with leaves and twigs and sang songs.\nBut today, the sky was gloomy and the wind was cold. Sara felt sad and cold. She wanted to go home and have some hot cocoa.\n\"Ben, I want to quit,\" she said. \"It's too cold and dark. Let's go home.\"\nBen looked at Sara and frowned. He liked the oak tree and the park. He wanted to stay and play.\n\"No, Sara, don't quit,\" he said. \"It's fun here. Look, there's a squirrel. Let's chase it.\"\nSara shook her head. She didn't want to chase the squirrel. She wanted to go home and have some hot cocoa.\n\"Please, Ben, let's go home,\" she said. \"We can play here another day. I'm cold and hungry.\"\nBen saw that Sara was shivering and looked unhappy. He loved his sister and didn't want her to be sad. He nodded and smiled.\n\"Okay, Sara, let's go home,\" he said. \"We can have some hot cocoa and cookies. And we can play with our toys.\"\nSara hugged Ben and thanked him. They climbed down the oak tree and ran to their mom, who was waiting for them. They told her about their adventure and asked for some hot cocoa and cookies. Mom smiled and agreed. She was proud of her children for being brave and kind. They went home and had a cozy and happy time.",
+          "parsed": {
+            "story": "Sara and Ben were playing in the park. They liked to climb the big oak tree and pretend they were birds. They made nests with leaves and twigs and sang songs.\nBut today, the sky was gloomy and the wind was cold. Sara felt sad and cold. She wanted to go home and have some hot cocoa.\n\"Ben, I want to quit,\" she said. \"It's too cold and dark. Let's go home.\"\nBen looked at Sara and frowned. He liked the oak tree and the park. He wanted to stay and play.\n\"No, Sara, don't quit,\" he said. \"It's fun here. Look, there's a squirrel. Let's chase it.\"\nSara shook her head. She didn't want to chase the squirrel. She wanted to go home and have some hot cocoa.\n\"Please, Ben, let's go home,\" she said. \"We can play here another day. I'm cold and hungry.\"\nBen saw that Sara was shivering and looked unhappy. He loved his sister and didn't want her to be sad. He nodded and smiled.\n\"Okay, Sara, let's go home,\" he said. \"We can have some hot cocoa and cookies. And we can play with our toys.\"\nSara hugged Ben and thanked him. They climbed down the oak tree and ran to their mom, who was waiting for them. They told her about their adventure and asked for some hot cocoa and cookies. Mom smiled and agreed. She was proud of her children for being brave and kind. They went home and had a cozy and happy time.",
+            "words": [
+              "quit",
+              "oak",
+              "gloomy"
+            ],
+            "dialogue": true,
+            "features": [
+              "Dialogue"
+            ],
+            "fields": [
+              "Features",
+              "Words",
+              "Summary",
+              "Story"
+            ]
+          }
+        }
+      },
+      "first_rejected_examples": {
+        "instruct": {
+          "story_id": "instruct:000011",
+          "source": "instruct",
+          "reason": "missing_words",
+          "raw": "Summary: Tom, Mia, their mom and dad went to a pizza place where they ordered cheese and pepperoni pizzas. They enjoyed the food, admired the night sky, and later went home happily.\nFeatures: Dialogue\nStory: \nTom and Mia went to a pizza place with their mom and dad. They were hungry and excited. They sat at a big table and looked at the menu. The menu had pictures of different pizzas. Tom liked cheese pizza and Mia liked pepperoni pizza.\n\"What do you want to eat?\" mom asked.\n\"I want cheese pizza!\" Tom said.\n\"I want pepperoni pizza!\" Mia said.\n\"Okay, we will order one cheese pizza and one pepperoni pizza,\" dad said. He gave the menu to the waiter.\nSoon, the pizzas came. They smelled good and looked yummy. Mom and dad used a big knife to cut the pizzas into slices. They gave Tom and Mia each a slice on a plate.\n\"Be careful, the pizza is hot,\" mom said.\nTom and Mia blew on their pizza to cool it down. Then they took a bite. It was delicious. They smiled and said, \"Thank you, mom and dad!\"\nThey ate their pizza and drank some juice. They were happy and full. They saw that the pizza place had a big window. Outside, it was dark. The stars and the moon were shining.\n\"Look, it's dark outside,\" Tom said.\n\"Yes, it is. It's time to go home,\" dad said.\nThey put on their coats and hats. They said goodbye to the waiter and the pizza place. They walked to their car. They saw some other people walking on the street. Some of them had dogs and some of them had bags.\n\"Where are they going?\" Mia asked.\n\"Maybe they are going to their homes or to other places,\" mom said.\nTom and Mia wondered what other places there were. They got into the car and buckled their seat belts. Mom and dad drove them home. They sang some songs on the way. They had a fun night."
+        }
+      }
+    },
+    "unique_story_splits": {
+      "train": 713,
+      "validation": 89,
+      "test": 90
+    },
+    "rows_by_source_and_split": {
+      "tinystories": {
+        "train": 402,
+        "validation": 46,
+        "test": 52
+      },
+      "instruct": {
+        "train": 311,
+        "validation": 43,
+        "test": 38
+      }
+    },
+    "rows_before_sft_filters": {
+      "train": 311,
+      "validation": 43,
+      "test": 38
+    },
+    "sft_filter_counts": {
+      "train": {
+        "total": 311,
+        "after_words": 233,
+        "after_length": 128
+      },
+      "validation": {
+        "total": 43,
+        "after_words": 29,
+        "after_length": 18
+      },
+      "test": {
+        "total": 38,
+        "after_words": 36,
+        "after_length": 20
+      }
+    },
+    "sft_filter_reasons": {
+      "train": {
+        "too_long": 105,
+        "missing_required_word_forms": 78
+      },
+      "validation": {
+        "too_long": 11,
+        "missing_required_word_forms": 14
+      },
+      "test": {
+        "too_long": 16,
+        "missing_required_word_forms": 2
+      }
+    },
+    "selection": {
+      "pretrain_train_stories": 402,
+      "val_lm_stories": 46,
+      "test_lm_stories": 52,
+      "sft_train_stories": 128,
+      "sft_val_stories": 18,
+      "sft_test_stories": 20,
+      "test_used_queries": 20
+    }
+  },
+  "tokenizer": {
+    "path": "artifacts\\pilot\\tokenizer.json",
+    "vocab_size": 512,
+    "ordinary_vocab_size": 507,
+    "merges": 251,
+    "special_ids": {
+      "<pad>": 507,
+      "<bos>": 508,
+      "<eos>": 509,
+      "<user>": 510,
+      "<assistant>": 511
+    },
+    "split_rule": "regex \\s+|\\S+ : whitespace runs and non-whitespace runs; spaces kept",
+    "bpe_train_stories": 100,
+    "bpe_train_bytes": 76660,
+    "bpe_train_seconds": 0.09286430000793189,
+    "first_10_merges": [
+      [
+        104,
+        101,
+        256
+      ],
+      [
+        116,
+        256,
+        257
+      ],
+      [
+        97,
+        110,
+        258
+      ],
+      [
+        101,
+        100,
+        259
+      ],
+      [
+        105,
+        110,
+        260
+      ],
+      [
+        116,
+        111,
+        261
+      ],
+      [
+        258,
+        100,
+        262
+      ],
+      [
+        119,
+        97,
+        263
+      ],
+      [
+        105,
+        116,
+        264
+      ],
+      [
+        114,
+        101,
+        265
+      ]
+    ],
+    "tokenizer_sha1": "5855264eed32e79d8ffa69f83359fef7b03581ac"
+  },
+  "sgns": {
+    "train_stories": 100,
+    "pairs_per_pass": 352440,
+    "pairs_processed": 20480,
+    "passes_started": 1,
+    "passes_equivalent": 0.058109181704687325,
+    "elapsed_seconds": 0.4343358000041917,
+    "settings": {
+      "k": 5,
+      "radius": 4,
+      "batch_size": 512,
+      "lr": 0.01,
+      "seed": 20261119,
+      "vocab_size": 512,
+      "d_model": 48,
+      "positive_budget": 20480,
+      "train_stories": 100,
+      "pairs_per_pass": 352440
+    },
+    "stats_before": {
+      "mean_norm": 0.6924185752868652,
+      "std_norm": 0.06942635774612427,
+      "min_norm": 0.45707130432128906,
+      "max_norm": 0.9378336071968079,
+      "mean": -0.00029415133758448064,
+      "std": 0.10044270008802414,
+      "shape": [
+        512,
+        48
+      ]
+    },
+    "stats_after": {
+      "mean_norm": 0.8580582737922668,
+      "std_norm": 0.26111167669296265,
+      "min_norm": 0.4842332601547241,
+      "max_norm": 1.8913934230804443,
+      "mean": 0.003068342572078109,
+      "std": 0.12942108511924744,
+      "shape": [
+        512,
+        48
+      ]
+    },
+    "loss_history": [
+      {
+        "pairs": 2560,
+        "loss": 4.121629047393799
+      },
+      {
+        "pairs": 5120,
+        "loss": 3.9768702030181884
+      },
+      {
+        "pairs": 7680,
+        "loss": 3.7739938259124757
+      },
+      {
+        "pairs": 10240,
+        "loss": 3.5037499904632567
+      },
+      {
+        "pairs": 12800,
+        "loss": 3.2371163845062254
+      },
+      {
+        "pairs": 15360,
+        "loss": 3.112536573410034
+      },
+      {
+        "pairs": 17920,
+        "loss": 2.9409167766571045
+      },
+      {
+        "pairs": 20480,
+        "loss": 2.816743755340576
+      }
+    ],
+    "neighbors": {
+      "32": [
+        {
+          "id": 46,
+          "token": ".",
+          "cosine": 0.9114025831222534
+        },
+        {
+          "id": 262,
+          "token": "and",
+          "cosine": 0.8999214172363281
+        },
+        {
+          "id": 261,
+          "token": "to",
+          "cosine": 0.8863531947135925
+        },
+        {
+          "id": 116,
+          "token": "t",
+          "cosine": 0.8847792148590088
+        },
+        {
+          "id": 109,
+          "token": "m",
+          "cosine": 0.8842926025390625
+        }
+      ],
+      "46": [
+        {
+          "id": 32,
+          "token": " ",
+          "cosine": 0.9114025831222534
+        },
+        {
+          "id": 262,
+          "token": "and",
+          "cosine": 0.8795486688613892
+        },
+        {
+          "id": 44,
+          "token": ",",
+          "cosine": 0.873981237411499
+        },
+        {
+          "id": 116,
+          "token": "t",
+          "cosine": 0.870098352432251
+        },
+        {
+          "id": 97,
+          "token": "a",
+          "cosine": 0.8651066422462463
+        }
+      ],
+      "97": [
+        {
+          "id": 262,
+          "token": "and",
+          "cosine": 0.9059193134307861
+        },
+        {
+          "id": 322,
+          "token": "un",
+          "cosine": 0.876360297203064
+        },
+        {
+          "id": 32,
+          "token": " ",
+          "cosine": 0.8741800785064697
+        },
+        {
+          "id": 284,
+          "token": "so",
+          "cosine": 0.8719273805618286
+        },
+        {
+          "id": 114,
+          "token": "r",
+          "cosine": 0.8691421747207642
+        }
+      ],
+      "257": [
+        {
+          "id": 262,
+          "token": "and",
+          "cosine": 0.8914669752120972
+        },
+        {
+          "id": 116,
+          "token": "t",
+          "cosine": 0.8788108825683594
+        },
+        {
+          "id": 46,
+          "token": ".",
+          "cosine": 0.8591121435165405
+        },
+        {
+          "id": 97,
+          "token": "a",
+          "cosine": 0.8474956750869751
+        },
+        {
+          "id": 32,
+          "token": " ",
+          "cosine": 0.8473799228668213
+        }
+      ],
+      "115": [
+        {
+          "id": 109,
+          "token": "m",
+          "cosine": 0.8358579277992249
+        },
+        {
+          "id": 97,
+          "token": "a",
+          "cosine": 0.8263694047927856
+        },
+        {
+          "id": 322,
+          "token": "un",
+          "cosine": 0.8171206712722778
+        },
+        {
+          "id": 288,
+          "token": "im",
+          "cosine": 0.815933346748352
+        },
+        {
+          "id": 281,
+          "token": "st",
+          "cosine": 0.8112977147102356
+        }
+      ]
+    }
+  },
+  "sgns_transfer": {
+    "formula": "scaled = (U - mu_per_dim) / (sigma_per_dim + 1e-6) * target_std",
+    "target_std": 0.02,
+    "trained_rows": 312,
+    "mu": [
+      -0.0484016016125679,
+      0.08976685255765915,
+      -0.06838627904653549,
+      0.0667116567492485,
+      0.10529740899801254,
+      0.09297583252191544,
+      -0.08377436548471451,
+      0.09068711847066879,
+      0.08002312481403351,
+      -0.07761821150779724,
+      -0.07998744398355484,
+      -0.09006781131029129,
+      0.07981786876916885,
+      -0.07116657495498657,
+      0.07564754039049149,
+      0.06511001288890839,
+      -0.08801955729722977,
+      -0.0929885059595108,
+      -0.09972826391458511,
+      0.07777747511863708,
+      0.09335537999868393,
+      0.08700008690357208,
+      0.09349660575389862,
+      -0.04863288626074791,
+      0.06482108682394028,
+      -0.08365810662508011,
+      0.08546925336122513,
+      0.08591409027576447,
+      0.09893446415662766,
+      -0.08997131884098053,
+      0.08002568781375885,
+      -0.08962048590183258,
+      0.09081893414258957,
+      0.08052842319011688,
+      -0.07287582010030746,
+      0.045596666634082794,
+      -0.0853714793920517,
+      -0.06247352808713913,
+      -0.054701291024684906,
+      0.0862334817647934,
+      -0.07868223637342453,
+      -0.09369821101427078,
+      -0.05790749564766884,
+      -0.07444248348474503,
+      0.08643022179603577,
+      0.05542350932955742,
+      -0.07574717700481415,
+      0.07213903963565826
+    ],
+    "sigma": [
+      0.11188071966171265,
+      0.1276700347661972,
+      0.11259911209344864,
+      0.11309722810983658,
+      0.12399350851774216,
+      0.12391580641269684,
+      0.12396830320358276,
+      0.12928298115730286,
+      0.12254051119089127,
+      0.12209685146808624,
+      0.12357784062623978,
+      0.1273023933172226,
+      0.1158549040555954,
+      0.11831480264663696,
+      0.12042419612407684,
+      0.11708230525255203,
+      0.11528206616640091,
+      0.11784244328737259,
+      0.12017077207565308,
+      0.12453745305538177,
+      0.12348488718271255,
+      0.12316195666790009,
+      0.12542322278022766,
+      0.11075948923826218,
+      0.12101156264543533,
+      0.13094516098499298,
+      0.12316081672906876,
+      0.11749926954507828,
+      0.12205515056848526,
+      0.11971975117921829,
+      0.11780816316604614,
+      0.11784414201974869,
+      0.1156931221485138,
+      0.12462805211544037,
+      0.12071102857589722,
+      0.11394190043210983,
+      0.12760335206985474,
+      0.11217781901359558,
+      0.12878164649009705,
+      0.1276806890964508,
+      0.12079918384552002,
+      0.12493078410625458,
+      0.11382663995027542,
+      0.11016495525836945,
+      0.1212274506688118,
+      0.1097947359085083,
+      0.12301485240459442,
+      0.12370067834854126
+    ],
+    "unseen_and_special_init": "N(0, 0.02^2), seed=20261119"
+  },
+  "pretrain": {
+    "steps": 100,
+    "target_tokens": 356399,
+    "positions_processed": 474844,
+    "examples_processed": 795,
+    "val_loss": 3.471214049630648,
+    "best_val_loss": 3.471214049630648,
+    "perplexity": 32.17578173807319,
+    "seconds": 41.111153200035915,
+    "history": [
+      {
+        "phase": "pretrain",
+        "step": 1,
+        "target_tokens": 3516,
+        "loss": 6.192737102508545,
+        "lr": 0.003,
+        "positions": 4888,
+        "examples": 8,
+        "seconds": 1.084554300061427,
+        "val_loss": 5.658454370696605
+      },
+      {
+        "phase": "pretrain",
+        "step": 5,
+        "target_tokens": 18940,
+        "loss": 5.252159118652344,
+        "lr": 0.003,
+        "positions": 23312,
+        "examples": 40,
+        "seconds": 2.8097228000406176,
+        "val_loss": 5.161960919393544
+      },
+      {
+        "phase": "pretrain",
+        "step": 10,
+        "target_tokens": 37313,
+        "loss": 4.814055919647217,
+        "lr": 0.003,
+        "positions": 47936,
+        "examples": 80,
+        "seconds": 4.838600400020368,
+        "val_loss": 4.763767225334154
+      },
+      {
+        "phase": "pretrain",
+        "step": 15,
+        "target_tokens": 54578,
+        "loss": 4.532262325286865,
+        "lr": 0.003,
+        "positions": 71888,
+        "examples": 120,
+        "seconds": 6.8959695000667125,
+        "val_loss": 4.466788143274378
+      },
+      {
+        "phase": "pretrain",
+        "step": 20,
+        "target_tokens": 72928,
+        "loss": 4.276876926422119,
+        "lr": 0.003,
+        "positions": 95096,
+        "examples": 160,
+        "seconds": 8.74296800000593,
+        "val_loss": 4.2297879832868
+      },
+      {
+        "phase": "pretrain",
+        "step": 25,
+        "target_tokens": 89076,
+        "loss": 4.156583786010742,
+        "lr": 0.003,
+        "positions": 118944,
+        "examples": 200,
+        "seconds": 10.704712900100276,
+        "val_loss": 4.173553456725455
+      },
+      {
+        "phase": "pretrain",
+        "step": 30,
+        "target_tokens": 107825,
+        "loss": 4.122646808624268,
+        "lr": 0.003,
+        "positions": 142464,
+        "examples": 240,
+        "seconds": 12.604209700017236,
+        "val_loss": 4.091013491803574
+      },
+      {
+        "phase": "pretrain",
+        "step": 35,
+        "target_tokens": 125211,
+        "loss": 3.9535953998565674,
+        "lr": 0.003,
+        "positions": 166616,
+        "examples": 280,
+        "seconds": 14.568188400007784,
+        "val_loss": 3.9619831650161728
+      },
+      {
+        "phase": "pretrain",
+        "step": 40,
+        "target_tokens": 143338,
+        "loss": 3.9030675888061523,
+        "lr": 0.003,
+        "positions": 190880,
+        "examples": 320,
+        "seconds": 16.59237770002801,
+        "val_loss": 3.876251016392509
+      },
+      {
+        "phase": "pretrain",
+        "step": 45,
+        "target_tokens": 161773,
+        "loss": 3.815953493118286,
+        "lr": 0.003,
+        "positions": 215208,
+        "examples": 360,
+        "seconds": 18.66562420001719,
+        "val_loss": 3.821449737588853
+      },
+      {
+        "phase": "pretrain",
+        "step": 50,
+        "target_tokens": 180099,
+        "loss": 3.7533059120178223,
+        "lr": 0.003,
+        "positions": 238160,
+        "examples": 400,
+        "seconds": 20.502697500051,
+        "val_loss": 3.782968939082106
+      },
+      {
+        "phase": "pretrain",
+        "step": 55,
+        "target_tokens": 196205,
+        "loss": 3.766735792160034,
+        "lr": 0.003,
+        "positions": 258828,
+        "examples": 435,
+        "seconds": 22.42620420001913,
+        "val_loss": 3.7547987107024197
+      },
+      {
+        "phase": "pretrain",
+        "step": 60,
+        "target_tokens": 214288,
+        "loss": 3.7333996295928955,
+        "lr": 0.003,
+        "positions": 282532,
+        "examples": 475,
+        "seconds": 24.365230499999598,
+        "val_loss": 3.7304864308786327
+      },
+      {
+        "phase": "pretrain",
+        "step": 65,
+        "target_tokens": 232540,
+        "loss": 3.7461259365081787,
+        "lr": 0.003,
+        "positions": 307036,
+        "examples": 515,
+        "seconds": 26.349140700069256,
+        "val_loss": 3.699543829115631
+      },
+      {
+        "phase": "pretrain",
+        "step": 70,
+        "target_tokens": 250275,
+        "loss": 3.6787359714508057,
+        "lr": 0.003,
+        "positions": 330516,
+        "examples": 555,
+        "seconds": 28.253220900078304,
+        "val_loss": 3.6680544354033446
+      },
+      {
+        "phase": "pretrain",
+        "step": 75,
+        "target_tokens": 266430,
+        "loss": 3.6171481609344482,
+        "lr": 0.003,
+        "positions": 353724,
+        "examples": 595,
+        "seconds": 30.261580500053242,
+        "val_loss": 3.6328271786056456
+      },
+      {
+        "phase": "pretrain",
+        "step": 80,
+        "target_tokens": 284144,
+        "loss": 3.617441415786743,
+        "lr": 0.003,
+        "positions": 378284,
+        "examples": 635,
+        "seconds": 32.23270060005598,
+        "val_loss": 3.5888272685446903
+      },
+      {
+        "phase": "pretrain",
+        "step": 85,
+        "target_tokens": 302582,
+        "loss": 3.5651140213012695,
+        "lr": 0.003,
+        "positions": 403708,
+        "examples": 675,
+        "seconds": 34.30801420006901,
+        "val_loss": 3.5491366540965283
+      },
+      {
+        "phase": "pretrain",
+        "step": 90,
+        "target_tokens": 319653,
+        "loss": 3.5333924293518066,
+        "lr": 0.003,
+        "positions": 427108,
+        "examples": 715,
+        "seconds": 36.29274970002007,
+        "val_loss": 3.5181413887354216
+      },
+      {
+        "phase": "pretrain",
+        "step": 95,
+        "target_tokens": 338519,
+        "loss": 3.4490785598754883,
+        "lr": 0.003,
+        "positions": 451108,
+        "examples": 755,
+        "seconds": 38.30935630004387,
+        "val_loss": 3.4912758123362937
+      },
+      {
+        "phase": "pretrain",
+        "step": 100,
+        "target_tokens": 356399,
+        "loss": 3.37636137008667,
+        "lr": 0.003,
+        "positions": 474844,
+        "examples": 795,
+        "seconds": 40.29045140009839,
+        "val_loss": 3.471214049630648
+      }
+    ]
+  },
+  "pretrain_val_before": {
+    "loss": 6.1916176352991,
+    "perplexity": 488.6359019248672,
+    "targets": 21921,
+    "batches": 6
+  },
+  "pretrain_val_after": {
+    "loss": 3.471214049630648,
+    "perplexity": 32.17578173807319,
+    "targets": 21921,
+    "batches": 6
+  },
+  "pretrain_continuations": [
+    {
+      "story_id": "tinystories:000003",
+      "prompt_text": "One day, a little fish named Fin",
+      "continuation": " was was was was was was was a a was a was a was a a a a a a a a a a a a a a a a a a",
+      "ended_eos": false,
+      "generated_tokens": 64
+    },
+    {
+      "story_id": "tinystories:000014",
+      "prompt_text": "Once upon a time, in a small hou",
+      "continuation": " was was was was was was a a a a a a a a a a a a a a a a a a a a a a a a a a",
+      "ended_eos": false,
+      "generated_tokens": 64
+    },
+    {
+      "story_id": "tinystories:000043",
+      "prompt_text": "Once upon a time, in a small tow",
+      "continuation": " was was was was was was a a a a a a a a a a a a a a a a a a a a a a a a a a",
+      "ended_eos": false,
+      "generated_tokens": 64
+    },
+    {
+      "story_id": "tinystories:000061",
+      "prompt_text": "Jack was feeling a bit sa",
+      "continuation": " was was was a was was a a a a a a a a a a a a a a a a a a a a a a a a a a",
+      "ended_eos": false,
+      "generated_tokens": 64
+    },
+    {
+      "story_id": "tinystories:000067",
+      "prompt_text": "Once, there was a little girl named E",
+      "continuation": " was was was was was was was a a was a was a a a a a a a a a a a a a a a a a a a a",
+      "ended_eos": false,
+      "generated_tokens": 64
+    },
+    {
+      "story_id": "tinystories:000070",
+      "prompt_text": "Once there was a naughty little ",
+      "continuation": "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a ",
+      "ended_eos": false,
+      "generated_tokens": 64
+    },
+    {
+      "story_id": "tinystories:000074",
+      "prompt_text": "Once upon a time there was a bro",
+      "continuation": " a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a",
+      "ended_eos": false,
+      "generated_tokens": 64
+    },
+    {
+      "story_id": "tinystories:000096",
+      "prompt_text": "Once upon a time, there was a little ",
+      "continuation": "was was a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a ",
+      "ended_eos": false,
+      "generated_tokens": 64
+    },
+    {
+      "story_id": "tinystories:000103",
+      "prompt_text": "One day, John and his mom were",
+      "continuation": " was was was was was was was a a was a was a a a a was a a a a a a a a a a a a a a a",
+      "ended_eos": false,
+      "generated_tokens": 64
+    },
+    {
+      "story_id": "tinystories:000131",
+      "prompt_text": "Once upon a time there was a br",
+      "continuation": " a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a",
+      "ended_eos": false,
+      "generated_tokens": 64
+    }
+  ],
+  "sft": {
+    "steps": 100,
+    "target_tokens": 338077,
+    "positions_processed": 466256,
+    "examples_processed": 800,
+    "val_loss": 3.251897008676702,
+    "best_val_loss": 3.251897008676702,
+    "perplexity": 25.83931085024779,
+    "seconds": 29.521354900090955,
+    "history": [
+      {
+        "phase": "sft",
+        "step": 1,
+        "target_tokens": 3207,
+        "loss": 3.4123454093933105,
+        "lr": 0.001,
+        "positions": 4192,
+        "examples": 8,
+        "seconds": 0.45929410005919635,
+        "val_loss": 3.448687607258394
+      },
+      {
+        "phase": "sft",
+        "step": 5,
+        "target_tokens": 16986,
+        "loss": 3.373410701751709,
+        "lr": 0.001,
+        "positions": 23424,
+        "examples": 40,
+        "seconds": 1.895180999999866,
+        "val_loss": 3.4126849724310433
+      },
+      {
+        "phase": "sft",
+        "step": 10,
+        "target_tokens": 33507,
+        "loss": 3.4150733947753906,
+        "lr": 0.001,
+        "positions": 47128,
+        "examples": 80,
+        "seconds": 3.417481300071813,
+        "val_loss": 3.378009676337712
+      },
+      {
+        "phase": "sft",
+        "step": 15,
+        "target_tokens": 50357,
+        "loss": 3.302046775817871,
+        "lr": 0.001,
+        "positions": 70624,
+        "examples": 120,
+        "seconds": 4.889330200036056,
+        "val_loss": 3.359433246166682
+      },
+      {
+        "phase": "sft",
+        "step": 20,
+        "target_tokens": 67050,
+        "loss": 3.3345320224761963,
+        "lr": 0.001,
+        "positions": 93592,
+        "examples": 160,
+        "seconds": 6.244483900023624,
+        "val_loss": 3.348935552374363
+      },
+      {
+        "phase": "sft",
+        "step": 25,
+        "target_tokens": 84451,
+        "loss": 3.2745583057403564,
+        "lr": 0.001,
+        "positions": 116944,
+        "examples": 200,
+        "seconds": 7.753800400067121,
+        "val_loss": 3.339325265573446
+      },
+      {
+        "phase": "sft",
+        "step": 30,
+        "target_tokens": 100815,
+        "loss": 3.315772533416748,
+        "lr": 0.001,
+        "positions": 140824,
+        "examples": 240,
+        "seconds": 9.458715900080279,
+        "val_loss": 3.330803912782431
+      },
+      {
+        "phase": "sft",
+        "step": 35,
+        "target_tokens": 118229,
+        "loss": 3.289905309677124,
+        "lr": 0.001,
+        "positions": 164464,
+        "examples": 280,
+        "seconds": 10.875418100040406,
+        "val_loss": 3.321752323779563
+      },
+      {
+        "phase": "sft",
+        "step": 40,
+        "target_tokens": 135087,
+        "loss": 3.2756171226501465,
+        "lr": 0.001,
+        "positions": 187920,
+        "examples": 320,
+        "seconds": 12.261325900093652,
+        "val_loss": 3.314306816113111
+      },
+      {
+        "phase": "sft",
+        "step": 45,
+        "target_tokens": 151518,
+        "loss": 3.2071709632873535,
+        "lr": 0.001,
+        "positions": 210552,
+        "examples": 360,
+        "seconds": 13.659515600069426,
+        "val_loss": 3.3079528004879264
+      },
+      {
+        "phase": "sft",
+        "step": 50,
+        "target_tokens": 168259,
+        "loss": 3.2414560317993164,
+        "lr": 0.001,
+        "positions": 233664,
+        "examples": 400,
+        "seconds": 15.134068100014701,
+        "val_loss": 3.2998798560569575
+      },
+      {
+        "phase": "sft",
+        "step": 55,
+        "target_tokens": 184802,
+        "loss": 3.2381908893585205,
+        "lr": 0.001,
+        "positions": 255672,
+        "examples": 440,
+        "seconds": 16.417096200049855,
+        "val_loss": 3.292124890353283
+      },
+      {
+        "phase": "sft",
+        "step": 60,
+        "target_tokens": 202044,
+        "loss": 3.3319485187530518,
+        "lr": 0.001,
+        "positions": 278968,
+        "examples": 480,
+        "seconds": 17.827560000005178,
+        "val_loss": 3.2836161029674242
+      },
+      {
+        "phase": "sft",
+        "step": 65,
+        "target_tokens": 218859,
+        "loss": 3.202735424041748,
+        "lr": 0.001,
+        "positions": 303024,
+        "examples": 520,
+        "seconds": 19.262836700072512,
+        "val_loss": 3.2796853085803006
+      },
+      {
+        "phase": "sft",
+        "step": 70,
+        "target_tokens": 235435,
+        "loss": 3.2299370765686035,
+        "lr": 0.001,
+        "positions": 326776,
+        "examples": 560,
+        "seconds": 20.845688700093888,
+        "val_loss": 3.279199405936483
+      },
+      {
+        "phase": "sft",
+        "step": 75,
+        "target_tokens": 252111,
+        "loss": 3.24493670463562,
+        "lr": 0.001,
+        "positions": 348792,
+        "examples": 600,
+        "seconds": 22.13325379998423,
+        "val_loss": 3.2749995989702954
+      },
+      {
+        "phase": "sft",
+        "step": 80,
+        "target_tokens": 269550,
+        "loss": 3.2617032527923584,
+        "lr": 0.001,
+        "positions": 372520,
+        "examples": 640,
+        "seconds": 23.543760600034148,
+        "val_loss": 3.2693464051351215
+      },
+      {
+        "phase": "sft",
+        "step": 85,
+        "target_tokens": 285970,
+        "loss": 3.2687134742736816,
+        "lr": 0.001,
+        "positions": 394584,
+        "examples": 680,
+        "seconds": 24.853801400051452,
+        "val_loss": 3.266307394472574
+      },
+      {
+        "phase": "sft",
+        "step": 90,
+        "target_tokens": 303493,
+        "loss": 3.257417917251587,
+        "lr": 0.001,
+        "positions": 418568,
+        "examples": 720,
+        "seconds": 26.360941100050695,
+        "val_loss": 3.2617465299334993
+      },
+      {
+        "phase": "sft",
+        "step": 95,
+        "target_tokens": 319993,
+        "loss": 3.275346279144287,
+        "lr": 0.001,
+        "positions": 441976,
+        "examples": 760,
+        "seconds": 27.8758921000408,
+        "val_loss": 3.2599476702176298
+      },
+      {
+        "phase": "sft",
+        "step": 100,
+        "target_tokens": 338077,
+        "loss": 3.257133960723877,
+        "lr": 0.001,
+        "positions": 466256,
+        "examples": 800,
+        "seconds": 29.282065500039607,
+        "val_loss": 3.251897008676702
+      }
+    ]
+  },
+  "sft_val_before": {
+    "loss": 3.458821061345235,
+    "perplexity": 31.77948835363992,
+    "targets": 7606,
+    "batches": 3
+  },
+  "sft_val_after": {
+    "loss": 3.251897008676702,
+    "perplexity": 25.83931085024779,
+    "targets": 7606,
+    "batches": 3
+  },
+  "sft_contrast_debug": {
+    "max_new_tokens": 34,
+    "before": {
+      "step": 0,
+      "answers": [
+        " the the the the the the the the the the the the the the the the the",
+        " the the the the the the the the the the the the the the the the the"
+      ],
+      "ended_eos": [
+        false,
+        false
+      ],
+      "checks": [
+        {
+          "request": 1,
+          "own_words": [],
+          "other_words": [],
+          "ended_eos": false,
+          "passed": false
+        },
+        {
+          "request": 2,
+          "own_words": [],
+          "other_words": [],
+          "ended_eos": false,
+          "passed": false
+        }
+      ],
+      "passed": false
+    },
+    "after": {
+      "step": 100,
+      "answers": [
+        "A help.",
+        "A bird sat in the rain. Ben ran to help."
+      ],
+      "ended_eos": [
+        true,
+        true
+      ],
+      "checks": [
+        {
+          "request": 1,
+          "own_words": [],
+          "other_words": [
+            "help"
+          ],
+          "ended_eos": true,
+          "passed": false
+        },
+        {
+          "request": 2,
+          "own_words": [
+            "bird",
+            "help",
+            "rain"
+          ],
+          "other_words": [],
+          "ended_eos": true,
+          "passed": true
+        }
+      ],
+      "passed": false
+    },
+    "first_passed_step": null,
+    "loss_history": [
+      {
+        "step": 25,
+        "loss": 2.1785995960235596
+      },
+      {
+        "step": 50,
+        "loss": 1.3382596969604492
+      },
+      {
+        "step": 75,
+        "loss": 0.8376045823097229
+      },
+      {
+        "step": 100,
+        "loss": 0.580601692199707
+      }
+    ],
+    "history": [
+      {
+        "step": 0,
+        "answers": [
+          " the the the the the the the the the the the the the the the the the",
+          " the the the the the the the the the the the the the the the the the"
+        ],
+        "ended_eos": [
+          false,
+          false
+        ],
+        "checks": [
+          {
+            "request": 1,
+            "own_words": [],
+            "other_words": [],
+            "ended_eos": false,
+            "passed": false
+          },
+          {
+            "request": 2,
+            "own_words": [],
+            "other_words": [],
+            "ended_eos": false,
+            "passed": false
+          }
+        ],
+        "passed": false
+      },
+      {
+        "step": 25,
+        "answers": [
+          "  B a to a the to was B a  a B B to a the to",
+          "  Ba B a a the was was was the a B B to a the to"
+        ],
+        "ended_eos": [
+          false,
+          false
+        ],
+        "checks": [
+          {
+            "request": 1,
+            "own_words": [],
+            "other_words": [],
+            "ended_eos": false,
+            "passed": false
+          },
+          {
+            "request": 2,
+            "own_words": [],
+            "other_words": [],
+            "ended_eos": false,
+            "passed": false
+          }
+        ],
+        "passed": false
+      },
+      {
+        "step": 50,
+        "answers": [
+          "b birin biri. to the was was was happ.",
+          "b birin biri. to the was was was happy."
+        ],
+        "ended_eos": [
+          true,
+          true
+        ],
+        "checks": [
+          {
+            "request": 1,
+            "own_words": [],
+            "other_words": [],
+            "ended_eos": true,
+            "passed": false
+          },
+          {
+            "request": 2,
+            "own_words": [],
+            "other_words": [
+              "happy"
+            ],
+            "ended_eos": true,
+            "passed": false
+          }
+        ],
+        "passed": false
+      },
+      {
+        "step": 75,
+        "answers": [
+          "A birg found a ball. Mia was happy.",
+          "A bird sat in the rain. Ben happy."
+        ],
+        "ended_eos": [
+          true,
+          true
+        ],
+        "checks": [
+          {
+            "request": 1,
+            "own_words": [
+              "ball",
+              "happy"
+            ],
+            "other_words": [],
+            "ended_eos": true,
+            "passed": false
+          },
+          {
+            "request": 2,
+            "own_words": [
+              "bird",
+              "rain"
+            ],
+            "other_words": [
+              "happy"
+            ],
+            "ended_eos": true,
+            "passed": false
+          }
+        ],
+        "passed": false
+      },
+      {
+        "step": 100,
+        "answers": [
+          "A help.",
+          "A bird sat in the rain. Ben ran to help."
+        ],
+        "ended_eos": [
+          true,
+          true
+        ],
+        "checks": [
+          {
+            "request": 1,
+            "own_words": [],
+            "other_words": [
+              "help"
+            ],
+            "ended_eos": true,
+            "passed": false
+          },
+          {
+            "request": 2,
+            "own_words": [
+              "bird",
+              "help",
+              "rain"
+            ],
+            "other_words": [],
+            "ended_eos": true,
+            "passed": true
+          }
+        ],
+        "passed": false
+      }
+    ]
+  },
+  "lm_test": {
+    "pretrained": {
+      "loss": 3.486919735108993,
+      "perplexity": 32.685113680075645,
+      "targets": 25104,
+      "batches": 7
+    },
+    "sft": {
+      "loss": 3.5323334021447494,
+      "perplexity": 34.20368552477466,
+      "targets": 25104,
+      "batches": 7
+    }
+  },
+  "decoding_comparison": {
+    "validation_queries": 18,
+    "max_new_tokens": 516,
+    "validation_answer_lengths": {
+      "min": 287,
+      "max": 526,
+      "mean": 422.55555555555554
+    },
+    "sampling_seeds": [
+      20261119,
+      20261220,
+      20261321
+    ],
+    "metrics": {
+      "greedy": {
+        "n": 18,
+        "all_three_count": 0,
+        "all_three_rate": 0.0,
+        "word_recall": 0.0,
+        "eos_count": 0,
+        "eos_rate": 0.0,
+        "limit_count": 18,
+        "limit_rate": 1.0,
+        "mean_length": 516.0,
+        "mean_repetition": 0.9828627877586023,
+        "sec_per_query": 3.0159129666539632,
+        "tokens_per_sec": 171.09247040788503,
+        "total_generation_seconds": 54.28643339977134
+      },
+      "beam_search": {
+        "n": 18,
+        "all_three_count": 0,
+        "all_three_rate": 0.0,
+        "word_recall": 0.0,
+        "eos_count": 0,
+        "eos_rate": 0.0,
+        "limit_count": 18,
+        "limit_rate": 1.0,
+        "mean_length": 516.0,
+        "mean_repetition": 0.9826568799709656,
+        "sec_per_query": 12.022973350003465,
+        "tokens_per_sec": 42.91783612743775,
+        "total_generation_seconds": 216.41352030006237
+      },
+      "sampling": {
+        "20261119": {
+          "n": 18,
+          "all_three_count": 0,
+          "all_three_rate": 0.0,
+          "word_recall": 0.0,
+          "eos_count": 10,
+          "eos_rate": 0.5555555555555556,
+          "limit_count": 8,
+          "limit_rate": 0.4444444444444444,
+          "mean_length": 321.6111111111111,
+          "mean_repetition": 0.0,
+          "sec_per_query": 1.7087876111165516,
+          "tokens_per_sec": 188.21011401233463,
+          "total_generation_seconds": 30.75817700009793
+        },
+        "20261220": {
+          "n": 18,
+          "all_three_count": 0,
+          "all_three_rate": 0.0,
+          "word_recall": 0.0,
+          "eos_count": 14,
+          "eos_rate": 0.7777777777777778,
+          "limit_count": 4,
+          "limit_rate": 0.2222222222222222,
+          "mean_length": 312.77777777777777,
+          "mean_repetition": 0.0,
+          "sec_per_query": 1.8033665833192773,
+          "tokens_per_sec": 173.44104114543302,
+          "total_generation_seconds": 32.46059849974699
+        },
+        "20261321": {
+          "n": 18,
+          "all_three_count": 0,
+          "all_three_rate": 0.0,
+          "word_recall": 0.0,
+          "eos_count": 15,
+          "eos_rate": 0.8333333333333334,
+          "limit_count": 3,
+          "limit_rate": 0.16666666666666666,
+          "mean_length": 443.5,
+          "mean_repetition": 0.0,
+          "sec_per_query": 2.5533106999937445,
+          "tokens_per_sec": 173.69605665346037,
+          "total_generation_seconds": 45.9595925998874
+        }
+      },
+      "sampling_summary": {
+        "all_three_rate": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "word_recall": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "eos_rate": {
+          "mean": 0.7222222222222223,
+          "min": 0.5555555555555556,
+          "max": 0.8333333333333334
+        },
+        "limit_rate": {
+          "mean": 0.27777777777777773,
+          "min": 0.16666666666666666,
+          "max": 0.4444444444444444
+        },
+        "mean_length": {
+          "mean": 359.2962962962963,
+          "min": 312.77777777777777,
+          "max": 443.5
+        },
+        "mean_repetition": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "sec_per_query": {
+          "mean": 2.0218216314765245,
+          "min": 1.7087876111165516,
+          "max": 2.5533106999937445
+        },
+        "tokens_per_sec": {
+          "mean": 178.44907060374268,
+          "min": 173.44104114543302,
+          "max": 188.21011401233463
+        },
+        "all_three_count": 0.0
+      }
+    },
+    "selection_metrics": {
+      "greedy": {
+        "n": 18,
+        "all_three_count": 0,
+        "all_three_rate": 0.0,
+        "word_recall": 0.0,
+        "eos_count": 0,
+        "eos_rate": 0.0,
+        "limit_count": 18,
+        "limit_rate": 1.0,
+        "mean_length": 516.0,
+        "mean_repetition": 0.9828627877586023,
+        "sec_per_query": 3.0159129666539632,
+        "tokens_per_sec": 171.09247040788503,
+        "total_generation_seconds": 54.28643339977134
+      },
+      "sampling": {
+        "all_three_rate": 0.0,
+        "word_recall": 0.0,
+        "eos_rate": 0.7222222222222223,
+        "limit_rate": 0.27777777777777773,
+        "mean_length": 359.2962962962963,
+        "mean_repetition": 0.0,
+        "sec_per_query": 2.0218216314765245,
+        "tokens_per_sec": 178.44907060374268,
+        "n": 18
+      },
+      "beam_search": {
+        "n": 18,
+        "all_three_count": 0,
+        "all_three_rate": 0.0,
+        "word_recall": 0.0,
+        "eos_count": 0,
+        "eos_rate": 0.0,
+        "limit_count": 18,
+        "limit_rate": 1.0,
+        "mean_length": 516.0,
+        "mean_repetition": 0.9826568799709656,
+        "sec_per_query": 12.022973350003465,
+        "tokens_per_sec": 42.91783612743775,
+        "total_generation_seconds": 216.41352030006237
+      }
+    },
+    "selection_criteria": [
+      "all_three_rate high",
+      "mean_repetition low",
+      "sec_per_query low"
+    ],
+    "chosen_method": "sampling",
+    "first5_examples": [
+      {
+        "story_id": "instruct:000139",
+        "words": [
+          "hop",
+          "will",
+          "delicate"
+        ],
+        "greedy": "Once a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a  a a a  a   a a a  a a a a  a a a  a a a a a a a a  a  a a a  a a a a a  a  a a a a a a    a a a a a a a a a a a a a a a a  a   a a   a a  a a a   a a  a a a a a a a    a a  a  a a  a a a a      a a a a   a         a   a a   a   a  a a     a a a   a a  a",
+        "sampling_seed0": "upon little thappd aa is was had they wime in not to said played they bver fly haa a the bbck happut hh g the happd. h help not loved Sre a. the a and in. the liSst oand They was said, rouy.\nOne them. found.lentan.\nOne it st happ. then He tos him, aurake hse was Yallly. bef. It found tch Tim iled that hiow loved in very They laMs to f. nosx day the twto piglaint moa ow at it not resto not couldch hoiced the to did, play found to vow tuownanshe swily botaure.\nThe hhgre a a \"very a the fun. said bt. now They saed They other to the The Led park. A rrair to all One olre together lolaue seoloucely doam leers. the liin. you be he sanuer the mou oenx a the play. play.\nLfso booneted wece when The cat Sucvtra She birsar!\"\nsaid, and Tim himer becou was very pleturhed tooed. war her the Fom cats the to fx, oling hlt verycar She The doter. triteding She oroitr s The very pved was ran to ",
+        "beam_search": "Once upon a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a  a a a  a a a a a a a a a a a a a a a a a  a a a a a a a a a a a a a a a a  a a a a  a a a   a a a  a a a a a a   a a a a  a a a  a a a  a   a a a a  a a   a a  a   a a   a a a  a a  a  a a a   a a a "
+      },
+      {
+        "story_id": "instruct:000171",
+        "words": [
+          "clean",
+          "neighbor",
+          "smooth"
+        ],
+        "greedy": "Once a upon a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a  a a a a a  a a a a a a a a a a a  a a a a a a a a  a  a a a a a a a a a a  a a a a a a    a a a a a a a a a a a a a a a a  a  a  a   a a  a a a   a a a  a a a a a a   a a a a  a a  a a a a  a   a a a a  a a   a    a   a a   a a a  a a     ",
+        "sampling_seed0": "upon little thappg went \"One was had they wiom in not The said played they bver fly haa a the bbir happed hhhat horve Suorent help not loved Sre a. the a and in. the big st oand They was said, r goed, beoved found hent and me that the \"x n He tos him, a tooy her was Yallly. bef. It found tch Tim ilriid, named cat loved in very They laMs toe the nosx day. and \"Dall.\nlaint moa a at ittong, sto not thch hoiced the to did, play found to vow tuownanshe swrecar. toa mmam, hgre a a \"very a the fun. said bt. mom They aed They other to the The Led park. A rrair to all beffnwe together lola.\"\nthe oloucely doam leern the liin.\nTim be he sanuer the mou oenx a the play. play.\nLfed booneted wece when The cat Sucvtra She birsar!\"\nsaid, \"rpand goe cou was for pleturhed tooed. war her the Fom, The the to fx, oling \"lt verycarimy. The doters triteding She oroit fas The very pved Wgdese ",
+        "beam_search": "Once a upon a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a  a a a  a a a a a a a a a a a a a a a a a a a a a  a a a a a a a a a a a a  a a a a  a a a a a a a  a a a a a a a a a a a  a a a  a a a  a   a a a a  a a   a    a   a a   a a a  a a  a  "
+      },
+      {
+        "story_id": "instruct:000252",
+        "words": [
+          "prepare",
+          "pot",
+          "powerful"
+        ],
+        "greedy": "Once upon a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a  a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a  a a  a a a a  a a a  a   a a a  a a a a  a a a  a a a a  a a a a a  a a a  a a a a a  a  a a a a a a     a a  a a a a a a a a a a a a    a   a a   a  a a a a   a a  a  a  a a   a    a a       a    a a a        a a a   a         a   a a   a   a  a  a    a   a   a a  a   ",
+        "sampling_seed0": "upon little thappded. a is was had who wiily in not The said played e bver f nohaa a the bbck happed was the hge Suorent help not loved Sre a. the a and in. the liSst oand They was said, r goed, bey. found hent and\nOne it st happ. then He tos him, aurake hse was Yallly. be allt be otch Tim iled that hiow loved in very They laMs to f. nosx day. attwto piglaint moa a at ittong, sto not thch hoiced the to did, play found to vow tuownanshe swrecar.",
+        "beam_search": "Once upon upon a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a  a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a  a a a  a a a a a a a a a a a a a a a a a a a a a  a a a a a a a a a a a a  a   a a  a a a   a a a  a a a a   a    a a  a  a a a  a a a  a   a a a a  a a   a a  a   a a   a a a  a a  a  a a a   a a  a a "
+      },
+      {
+        "story_id": "instruct:000293",
+        "words": [
+          "believe",
+          "prize",
+          "brown"
+        ],
+        "greedy": "Once upon upon a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a  a a  a a a a  a a a  a   a a a  a a a a  a a a  a a a a a a a a  a  a a a  a a a a a  a  a a a a a a    a a a a a a a a a a a a a a a a  a   a a   a a  a a a   a a  a a a a a   a    a a  a    a    a a a        a a a   a         a   a a   a   a  a a     ",
+        "sampling_seed0": "upon little thappg aa is was had who wiom in not The said played cat bver fly haa a the bbir happed hhhat horve Suorent help not loved Sre a. the a and in. the big st oand They was loved r goed, beoved found hent and me that the \"x n He tos him, a tooy her was Yallly. bef. It found tch Tim ilriid, named cat loved in very They laMs toe the nosx day. and \"Dall.\nlaint moa a at ittong, sto not thch hoiced the to did, play found to vow tuownanshe swrecar. toa mmam, hgre a a \"very a the fun. said bt. mom They aed They other to the The Led park. A rrair to all beffnwe together lola.\"\nthe oloucely doam leern the liin.\nTim be he sanuer the mou oenx a the play. play.\nLfed booneted wece when The cat Sucvtra She birsar!\"\nsaid, \"rpand goe cou was for pleturhed tooed. war her the Fom, The the to fx, oling \"lt verycarimy. The doters triteding She oroit fas The very pved Wgdese ",
+        "beam_search": "Once upon upon upon a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a  a a a  a a a a a a a a a a a a a a a a a a a a a  a a a a a a a a a a a a  a a a a  a a a   a a a  a a a a a a   a a a a  a a a  a a a a   a a a a a a a   a a  a   a a   a a a  a a  a  "
+      },
+      {
+        "story_id": "instruct:000295",
+        "words": [
+          "bring",
+          "library",
+          "orange"
+        ],
+        "greedy": "Once upon a upon a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a  a a a  a   a a a  a a a a  a a a  a a a a a a a a  a  a a a  a a a a a  a  a a a a a a    a a a a a a a a a a a a a a a a  a   a a   a a  a a a   a a  a a a a a a a    a a  a  a a  a a a a      a a a a   a         a   a a   a   a  a a   ",
+        "sampling_seed0": "upon little thapp. went \"is was had they wiom in not The said played they bver. time haa a the bbck happed was the hge Suorent help not loved Sre a. the a and in. the liSst oand They was said, r goed, beole found hent.",
+        "beam_search": "Once upon a upon a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a  a a a  a a a a a a a a a a a a a a a a a a a a a  a a a a a a a a a a a a  a a a a  a a a   a a a  a a a a a a   a a a a  a a a  a a a  a   a a a a   a    a a  a   a a   a a a  a a   "
+      }
+    ]
+  },
+  "chosen_decoding": {
+    "method": "sampling",
+    "temperature": 1.0,
+    "beam_width": null,
+    "top_k": null,
+    "sampling_seeds": [
+      20261119,
+      20261220,
+      20261321
+    ],
+    "test_seed": 20261119
+  },
+  "test_metrics": {
+    "pretrained": {
+      "n": 20,
+      "all_three_count": 0,
+      "all_three_rate": 0.0,
+      "word_recall": 0.0,
+      "eos_count": 9,
+      "eos_rate": 0.45,
+      "limit_count": 11,
+      "limit_rate": 0.55,
+      "mean_length": 402.6,
+      "mean_repetition": 0.0,
+      "sec_per_query": 2.259027660015272,
+      "tokens_per_sec": 178.21826935809997,
+      "total_generation_seconds": 45.18055320030544,
+      "lm_loss": 3.486919735108993,
+      "lm_perplexity": 32.685113680075645
+    },
+    "sft": {
+      "n": 20,
+      "all_three_count": 0,
+      "all_three_rate": 0.0,
+      "word_recall": 0.0,
+      "eos_count": 14,
+      "eos_rate": 0.7,
+      "limit_count": 6,
+      "limit_rate": 0.3,
+      "mean_length": 257.4,
+      "mean_repetition": 0.0,
+      "sec_per_query": 1.3752008449868298,
+      "tokens_per_sec": 187.17265986152378,
+      "total_generation_seconds": 27.504016899736598,
+      "lm_loss": 3.5323334021447494,
+      "lm_perplexity": 34.20368552477466
+    }
+  },
+  "embedding_ablation": {
+    "steps": 25,
+    "max_new_tokens_note": "same batches and order; only token_embedding differs (tied head follows)",
+    "random": {
+      "init_val_loss": 6.225637755283697,
+      "final_val_loss": 4.157454187648911,
+      "target_tokens": 89076,
+      "positions_processed": 118944,
+      "lm_seconds": 6.975975599954836,
+      "sgns_seconds": 0.0
+    },
+    "sgns": {
+      "init_val_loss": 6.1916176352991,
+      "final_val_loss": 4.173553456725455,
+      "target_tokens": 89076,
+      "positions_processed": 118944,
+      "lm_seconds": 7.362916900077835,
+      "sgns_seconds": 0.4343358000041917
+    }
+  },
+  "continuations_comparison": [
+    {
+      "story_id": "tinystories:000004",
+      "prompt_text": "Once upon a time, in a land fu",
+      "prompt_ids_count": 16,
+      "pretrained": {
+        "text": " was was was was was was a a a a a a a a a a a a a a a a a a a a a a a a a a",
+        "ended_eos": false,
+        "generated_tokens": 64,
+        "seconds": 0.07802610006183386
+      },
+      "sft": {
+        "text": " upon upon upon a a a upon a a a a a a a a a a a a a a a a a a a a a a a a a",
+        "ended_eos": false,
+        "generated_tokens": 64,
+        "seconds": 0.07627670001238585
+      }
+    },
+    {
+      "story_id": "tinystories:000007",
+      "prompt_text": "Once upon a time, in a small tow",
+      "prompt_ids_count": 16,
+      "pretrained": {
+        "text": " was was was was was was a a a a a a a a a a a a a a a a a a a a a a a a a a",
+        "ended_eos": false,
+        "generated_tokens": 64,
+        "seconds": 0.07881669991184026
+      },
+      "sft": {
+        "text": "a there upon a upon there a a a a a a a a a a a a there a a a a a a a a a a a a a ",
+        "ended_eos": false,
+        "generated_tokens": 64,
+        "seconds": 0.08478049992118031
+      }
+    },
+    {
+      "story_id": "tinystories:000022",
+      "prompt_text": "Once upon a time, in a small hou",
+      "prompt_ids_count": 16,
+      "pretrained": {
+        "text": " was was was was was was a a a a a a a a a a a a a a a a a a a a a a a a a a",
+        "ended_eos": false,
+        "generated_tokens": 64,
+        "seconds": 0.08671730000060052
+      },
+      "sft": {
+        "text": " upon upon upon a time, there upon a a a a time, a a a a a a a a a a a a a a a a a a a a",
+        "ended_eos": false,
+        "generated_tokens": 64,
+        "seconds": 0.13181859999895096
+      }
+    },
+    {
+      "story_id": "tinystories:000025",
+      "prompt_text": "Once upon a time, there was a little ",
+      "prompt_ids_count": 16,
+      "pretrained": {
+        "text": "was was a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a ",
+        "ended_eos": false,
+        "generated_tokens": 64,
+        "seconds": 0.09303290001116693
+      },
+      "sft": {
+        "text": "upon there upon a time, there a a a a a a a a a a a a a a a a a a a a a a a a a a ",
+        "ended_eos": false,
+        "generated_tokens": 64,
+        "seconds": 0.07817830005660653
+      }
+    },
+    {
+      "story_id": "tinystories:000029",
+      "prompt_text": "One sunny day, a pretty",
+      "prompt_ids_count": 16,
+      "pretrained": {
+        "text": " a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a",
+        "ended_eos": false,
+        "generated_tokens": 64,
+        "seconds": 0.07844249997287989
+      },
+      "sft": {
+        "text": " upon upon a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a",
+        "ended_eos": false,
+        "generated_tokens": 64,
+        "seconds": 0.09423779998905957
+      }
+    }
+  ],
+  "files": {
+    "tokenizer": "tokenizer.json",
+    "embeddings": "embeddings.pt",
+    "pretrained": "pretrained.pt",
+    "sft": "sft.pt",
+    "history": "training_history.csv",
+    "generations": "generations.jsonl"
+  },
+  "manual_review": {
+    "n_test_queries": 20,
+    "n_responses": 40,
+    "criteria_columns": [
+      "language_understandable",
+      "characters_preserved",
+      "events_consistent",
+      "clear_ending",
+      "request_fulfilled"
+    ],
+    "coherent_1to4_rule": "all of first four criteria are 1",
+    "coherent_count_pretrained": 0,
+    "coherent_count_sft": 0,
+    "criteria_ones": {
+      "pretrained": {
+        "language_understandable": 0,
+        "characters_preserved": 0,
+        "events_consistent": 0,
+        "clear_ending": 0,
+        "request_fulfilled": 0
+      },
+      "sft": {
+        "language_understandable": 0,
+        "characters_preserved": 0,
+        "events_consistent": 0,
+        "clear_ending": 0,
+        "request_fulfilled": 0
+      }
+    },
+    "notes": "Ручная оценка субъективна; все ответы обеих моделей на 20 test-запросах нечитаемы, поэтому все пять признаков равны 0.",
+    "file": "manual_review.csv"
+  }
+}

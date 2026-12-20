@@ -1,0 +1,110 @@
+{
+  "profile": "pilot",
+  "seed": 20261119,
+  "split_ratios": [
+    0.8,
+    0.1,
+    0.1
+  ],
+  "sources": {
+    "tinystories": {
+      "repo": "roneneldan/TinyStories",
+      "files": [
+        "TinyStories-train.txt"
+      ]
+    },
+    "instruct": {
+      "repo": "roneneldan/TinyStoriesInstruct",
+      "files": [
+        "TinyStories-Instruct-train.txt"
+      ]
+    }
+  },
+  "source_stats": {
+    "tinystories": {
+      "raw_read": 500,
+      "parsed_ok": 500,
+      "rejected": 0,
+      "rejected_reasons": {},
+      "duplicates_removed": 0,
+      "kept": 500
+    },
+    "instruct": {
+      "raw_read": 500,
+      "parsed_ok": 392,
+      "rejected": 108,
+      "rejected_reasons": {
+        "missing_words": 108
+      },
+      "duplicates_removed": 0,
+      "kept": 392
+    }
+  },
+  "unique_stories_total": 892,
+  "unique_story_splits": {
+    "train": 713,
+    "validation": 89,
+    "test": 90
+  },
+  "rows_by_source_and_split": {
+    "tinystories": {
+      "train": 402,
+      "validation": 46,
+      "test": 52
+    },
+    "instruct": {
+      "train": 311,
+      "validation": 43,
+      "test": 38
+    }
+  },
+  "rows_before_sft_filters": {
+    "train": 311,
+    "validation": 43,
+    "test": 38
+  },
+  "first_valid_examples": {
+    "tinystories": {
+      "story_id": "tinystories:000001",
+      "source": "tinystories",
+      "raw": "One day, a little girl named Lily found a needle in her room. She knew it was difficult to play with it because it was sharp. Lily wanted to share the needle with her mom, so she could sew a button on her shirt.\nLily went to her mom and said, \"Mom, I found this needle. Can you share it with me and sew my shirt?\" Her mom smiled and said, \"Yes, Lily, we can share the needle and fix your shirt.\"\nTogether, they shared the needle and sewed the button on Lily's shirt. It was not difficult for them because they were sharing and helping each other. After they finished, Lily thanked her mom for sharing the needle and fixing her shirt. They both felt happy because they had shared and worked together.",
+      "parsed": {
+        "story": "One day, a little girl named Lily found a needle in her room. She knew it was difficult to play with it because it was sharp. Lily wanted to share the needle with her mom, so she could sew a button on her shirt.\nLily went to her mom and said, \"Mom, I found this needle. Can you share it with me and sew my shirt?\" Her mom smiled and said, \"Yes, Lily, we can share the needle and fix your shirt.\"\nTogether, they shared the needle and sewed the button on Lily's shirt. It was not difficult for them because they were sharing and helping each other. After they finished, Lily thanked her mom for sharing the needle and fixing her shirt. They both felt happy because they had shared and worked together.",
+        "words": [],
+        "dialogue": false,
+        "features": []
+      }
+    },
+    "instruct": {
+      "story_id": "instruct:000001",
+      "source": "instruct",
+      "raw": "Features: Dialogue\nWords: quit, oak, gloomy\nSummary: Sara and Ben were playing in the park, but Sara wanted to go home because it was cold and dark. Ben convinced her to stay and play, but eventually agreed to go home and have hot cocoa.\nStory: \n\nSara and Ben were playing in the park. They liked to climb the big oak tree and pretend they were birds. They made nests with leaves and twigs and sang songs.\nBut today, the sky was gloomy and the wind was cold. Sara felt sad and cold. She wanted to go home and have some hot cocoa.\n\"Ben, I want to quit,\" she said. \"It's too cold and dark. Let's go home.\"\nBen looked at Sara and frowned. He liked the oak tree and the park. He wanted to stay and play.\n\"No, Sara, don't quit,\" he said. \"It's fun here. Look, there's a squirrel. Let's chase it.\"\nSara shook her head. She didn't want to chase the squirrel. She wanted to go home and have some hot cocoa.\n\"Please, Ben, let's go home,\" she said. \"We can play here another day. I'm cold and hungry.\"\nBen saw that Sara was shivering and looked unhappy. He loved his sister and didn't want her to be sad. He nodded and smiled.\n\"Okay, Sara, let's go home,\" he said. \"We can have some hot cocoa and cookies. And we can play with our toys.\"\nSara hugged Ben and thanked him. They climbed down the oak tree and ran to their mom, who was waiting for them. They told her about their adventure and asked for some hot cocoa and cookies. Mom smiled and agreed. She was proud of her children for being brave and kind. They went home and had a cozy and happy time.",
+      "parsed": {
+        "story": "Sara and Ben were playing in the park. They liked to climb the big oak tree and pretend they were birds. They made nests with leaves and twigs and sang songs.\nBut today, the sky was gloomy and the wind was cold. Sara felt sad and cold. She wanted to go home and have some hot cocoa.\n\"Ben, I want to quit,\" she said. \"It's too cold and dark. Let's go home.\"\nBen looked at Sara and frowned. He liked the oak tree and the park. He wanted to stay and play.\n\"No, Sara, don't quit,\" he said. \"It's fun here. Look, there's a squirrel. Let's chase it.\"\nSara shook her head. She didn't want to chase the squirrel. She wanted to go home and have some hot cocoa.\n\"Please, Ben, let's go home,\" she said. \"We can play here another day. I'm cold and hungry.\"\nBen saw that Sara was shivering and looked unhappy. He loved his sister and didn't want her to be sad. He nodded and smiled.\n\"Okay, Sara, let's go home,\" he said. \"We can have some hot cocoa and cookies. And we can play with our toys.\"\nSara hugged Ben and thanked him. They climbed down the oak tree and ran to their mom, who was waiting for them. They told her about their adventure and asked for some hot cocoa and cookies. Mom smiled and agreed. She was proud of her children for being brave and kind. They went home and had a cozy and happy time.",
+        "words": [
+          "quit",
+          "oak",
+          "gloomy"
+        ],
+        "dialogue": true,
+        "features": [
+          "Dialogue"
+        ],
+        "fields": [
+          "Features",
+          "Words",
+          "Summary",
+          "Story"
+        ]
+      }
+    }
+  },
+  "first_rejected_examples": {
+    "instruct": {
+      "story_id": "instruct:000011",
+      "source": "instruct",
+      "reason": "missing_words",
+      "raw": "Summary: Tom, Mia, their mom and dad went to a pizza place where they ordered cheese and pepperoni pizzas. They enjoyed the food, admired the night sky, and later went home happily.\nFeatures: Dialogue\nStory: \nTom and Mia went to a pizza place with their mom and dad. They were hungry and excited. They sat at a big table and looked at the menu. The menu had pictures of different pizzas. Tom liked cheese pizza and Mia liked pepperoni pizza.\n\"What do you want to eat?\" mom asked.\n\"I want cheese pizza!\" Tom said.\n\"I want pepperoni pizza!\" Mia said.\n\"Okay, we will order one cheese pizza and one pepperoni pizza,\" dad said. He gave the menu to the waiter.\nSoon, the pizzas came. They smelled good and looked yummy. Mom and dad used a big knife to cut the pizzas into slices. They gave Tom and Mia each a slice on a plate.\n\"Be careful, the pizza is hot,\" mom said.\nTom and Mia blew on their pizza to cool it down. Then they took a bite. It was delicious. They smiled and said, \"Thank you, mom and dad!\"\nThey ate their pizza and drank some juice. They were happy and full. They saw that the pizza place had a big window. Outside, it was dark. The stars and the moon were shining.\n\"Look, it's dark outside,\" Tom said.\n\"Yes, it is. It's time to go home,\" dad said.\nThey put on their coats and hats. They said goodbye to the waiter and the pizza place. They walked to their car. They saw some other people walking on the street. Some of them had dogs and some of them had bags.\n\"Where are they going?\" Mia asked.\n\"Maybe they are going to their homes or to other places,\" mom said.\nTom and Mia wondered what other places there were. They got into the car and buckled their seat belts. Mom and dad drove them home. They sang some songs on the way. They had a fun night."
+    }
+  }
+}
